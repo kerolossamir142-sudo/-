@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>هكر مود 😎</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: #0f0;
+    font-family: monospace;
+    text-align: center;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+textarea {
+    width: 80%;
+    height: 120px;
+    background: black;
+    color: #0f0;
+    border: 1px solid #0f0;
+    font-size: 18px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    background: black;
+    color: #0f0;
+    border: 1px solid #0f0;
+    cursor: pointer;
+}
+
+#output {
+    margin-top: 20px;
+    font-size: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+
+<div class="container">
+    <h1>💻تم تهكير تليفونك</h1>
+    <textarea id="txt"></textarea><br>
+    <button onclick="show()">عرض</button>
+    <div id="output"></div>
+</div>
+
+<script>
+function show() {
+    document.getElementById("output").innerText =
+        document.getElementById("txt").value;
+}
+
+// Matrix effect (نسخة مستقرة)
+var c = document.getElementById("c");
+var ctx = c.getContext("2d");
+
+c.width = window.innerWidth;
+c.height = window.innerHeight;
+
+var letters = "01";
+letters = letters.split("");
+
+var fontSize = 14;
+var columns = c.width / fontSize;
+
+var drops = [];
+for (var i = 0; i < columns; i++) {
+    drops[i] = 1;
+}
+
+function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.fillStyle = "#0F0";
+    ctx.font = fontSize + "px monospace";
+
+    for (var i = 0; i < drops.length; i++) {
+        var text = letters[Math.floor(Math.random()*letters.length)];
+        ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+        if (drops[i]*fontSize > c.height && Math.random() > 0.975)
+            drops[i] = 0;
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 35);
+</script>
+
+</body>
+</html>
